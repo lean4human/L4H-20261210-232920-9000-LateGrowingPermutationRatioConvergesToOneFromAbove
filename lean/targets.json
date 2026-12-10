@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-232920-9000-LateGrowingPermutationRatioConvergesToOneFromAbove",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $p$, let $N=2p$ and let $S_N$ be the group of permutations of $\\{1,\\ldots,N\\}$. For $\\sigma\\in S_N$ and $1\\le k\\le N-1$, define\n$$\nT_k(\\sigma)=\\sum_{i=N-k+1}^{N}(\\sigma(i)-1-p).\n$$\nLet $\\Phi_p$ consist of the permutations $\\sigma\\in S_N$ with $\\sigma(1)=1$ and $T_k(\\sigma)\\ge 0$ for every $1\\le k\\le N-1$. Prove that\n$$\n\\lim_{p\\to\\infty}\\frac{|\\Phi_p|}{(2p-2)!}=1\n\\qquad\\text{and}\\qquad\n\\frac{|\\Phi_p|}{(2p-2)!}>1 \\quad\\text{for every integer }p\\ge 2.\n$$\nFor $p=1$ the ratio equals $1$.",
+          "title": "Shah–Kiselev Conjecture 3.1 on the late-growing permutation ratio",
+          "value": "The factorial is the number of circular orderings of the residual alphabet. The limit quantifies the asymptotic contribution of circular orderings with multiple admissible cuts."
+        },
+        "zh": {
+          "statement": "对每个正整数 $p$，令 $N=2p$，记 $S_N$ 为 $\\{1,\\ldots,N\\}$ 上的排列群。对 $\\sigma\\in S_N$ 和 $1\\le k\\le N-1$，定义\n$$\nT_k(\\sigma)=\\sum_{i=N-k+1}^{N}(\\sigma(i)-1-p).\n$$\n记 $\\Phi_p$ 为所有满足 $\\sigma(1)=1$，且对每个 $1\\le k\\le N-1$ 都有 $T_k(\\sigma)\\ge 0$ 的排列 $\\sigma\\in S_N$ 所组成的集合。证明\n$$\n\\lim_{p\\to\\infty}\\frac{|\\Phi_p|}{(2p-2)!}=1\n\\qquad\\text{且对每个整数 }p\\ge 2,\\qquad\n\\frac{|\\Phi_p|}{(2p-2)!}>1.\n$$\n当 $p=1$ 时，比值等于 $1$。",
+          "title": "迟增长排列的比值极限（Shah–Kiselev 猜想 3.1）",
+          "value": "分母的阶乘给出了剩余字母的循环排列数。该极限刻画了具有多个可行切分点的循环排列对归一化计数的渐近贡献。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kian C. Shah",
+          "Arthemy V. Kiselev"
+        ],
+        "locator": "Section 3, Definition 3.1 and equation (6), p. 6, and Conjecture 3.1, p. 7.",
+        "path": "README.md",
+        "prior_credit": "Shah and Kiselev stated the conjecture. The Trureturing blueprint The Late Growing Ratio Limit records a Lean proof of the limit and the strict inequality.",
+        "revision": "d021651f04f7482fd2e772f53296b8d2403e4cca",
+        "sha256": "788929957f621733d140c5f9b061864bc3600c3e28cbdb6ebb5d916316c01ac5"
+      },
+      "state": "preparing",
+      "target_digest": "5f0fe549ea641ded03e89ce3bea6f923c9c59fc9e1f76bf1e79c8dae6d788803"
+    }
+  }
 }
