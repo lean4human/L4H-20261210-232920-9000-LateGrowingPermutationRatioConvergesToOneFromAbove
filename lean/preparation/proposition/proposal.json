@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The parameter $p$ ranges over positive integers.",
+      "id": "parameter-domain",
+      "lean_fragment": "Filter.Tendsto (fun n : ℕ => ((phi n).card : ℝ) / ((2 * n - 2).factorial : ℝ))\n    Filter.atTop (nhds 1) ∧\n      ∀ n : ℕ, 2 ≤ n → (2 * n - 2).factorial < (phi n).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\sigma\\in S_N$ and $1\\le k\\le N-1$, define\n$$\nT_k(\\sigma)=\\sum_{i=N-k+1}^{N}(\\sigma(i)-1-p).\n$$",
+      "id": "integer-suffix-budget",
+      "lean_fragment": "let suffixBudget (n k : ℕ) (p : Equiv.Perm (Fin (2 * n))) : ℤ :=\n    ∑ i : Fin (2 * n), if 2 * n - k ≤ i.val then ((p i).val : ℤ) - (n : ℤ) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Phi_p$ consist of the permutations $\\sigma\\in S_N$ with $\\sigma(1)=1$ and $T_k(\\sigma)\\ge 0$ for every $1\\le k\\le N-1$.",
+      "id": "admissible-permutations",
+      "lean_fragment": "let admissible (n : ℕ) (p : Equiv.Perm (Fin (2 * n))) : Prop :=\n    (∀ i : Fin (2 * n), i.val = 0 → (p i).val = 0) ∧\n      ∀ k ∈ Finset.Ico 1 (2 * n), 0 ≤ suffixBudget n k p\n  let phi (n : ℕ) : Finset (Equiv.Perm (Fin (2 * n))) := by\n    classical\n    exact Finset.univ.filter (admissible n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lim_{p\\to\\infty}\\frac{|\\Phi_p|}{(2p-2)!}=1",
+      "id": "real-ratio-limit",
+      "lean_fragment": "Filter.Tendsto (fun n : ℕ => ((phi n).card : ℝ) / ((2 * n - 2).factorial : ℝ))\n    Filter.atTop (nhds 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{|\\Phi_p|}{(2p-2)!}>1 \\quad\\text{for every integer }p\\ge 2.",
+      "id": "strict-excess",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n → (2 * n - 2).factorial < (phi n).card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d021651f04f7482fd2e772f53296b8d2403e4cca",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition formalizes the ratio tending to one and the count strictly exceeding the factorial denominator at every index from two onward, using integer suffix sums and a real limit.",
+      "credit": "Kian C. Shah and Arthemy V. Kiselev proposed Conjecture 3.1 in their preprint. Trureturing later recorded a Lean proof of both claims as Theorem 1.1 of The Late Growing Ratio Limit.",
+      "motivation": "The denominator counts circular orderings of the alphabet left after fixing the leading entry. The conjecture asks whether the extra admissible cuts have a vanishing effect on the normalized count.",
+      "statement": "For each positive integer $p$, let $N=2p$ and let $S_N$ be the group of permutations of $\\{1,\\ldots,N\\}$. For $\\sigma\\in S_N$ and $1\\le k\\le N-1$, define\n$$\nT_k(\\sigma)=\\sum_{i=N-k+1}^{N}(\\sigma(i)-1-p).\n$$\nLet $\\Phi_p$ consist of the permutations $\\sigma\\in S_N$ with $\\sigma(1)=1$ and $T_k(\\sigma)\\ge 0$ for every $1\\le k\\le N-1$. Prove that\n$$\n\\lim_{p\\to\\infty}\\frac{|\\Phi_p|}{(2p-2)!}=1\n\\qquad\\text{and}\\qquad\n\\frac{|\\Phi_p|}{(2p-2)!}>1 \\quad\\text{for every integer }p\\ge 2.\n$$\nFor $p=1$ the ratio equals $1$.",
+      "title": "Shah–Kiselev Conjecture 3.1 on the late-growing permutation ratio"
+    },
+    "zh": {
+      "contribution": "登记命题以整数后缀和定义迟增长排列，形式化比值趋于一，以及从第二个指标起每一项计数都严格超过阶乘分母。",
+      "credit": "Kian C. Shah 与 Arthemy V. Kiselev 在预印本中提出猜想 3.1。Trureturing 随后在《迟增长排列的比值极限》定理 1.1 中登记了两项结论的 Lean 证明。",
+      "motivation": "分母计数固定首项后所余字母的循环排列。该猜想问同一循环排列产生的额外可行切分对归一化计数的影响是否趋于零。",
+      "statement": "对每个正整数 $p$，令 $N=2p$，记 $S_N$ 为 $\\{1,\\ldots,N\\}$ 上的排列群。对 $\\sigma\\in S_N$ 和 $1\\le k\\le N-1$，定义\n$$\nT_k(\\sigma)=\\sum_{i=N-k+1}^{N}(\\sigma(i)-1-p).\n$$\n记 $\\Phi_p$ 为所有满足 $\\sigma(1)=1$，且对每个 $1\\le k\\le N-1$ 都有 $T_k(\\sigma)\\ge 0$ 的排列 $\\sigma\\in S_N$ 所组成的集合。证明\n$$\n\\lim_{p\\to\\infty}\\frac{|\\Phi_p|}{(2p-2)!}=1\n\\qquad\\text{且对每个整数 }p\\ge 2,\\qquad\n\\frac{|\\Phi_p|}{(2p-2)!}>1.\n$$\n当 $p=1$ 时，比值等于 $1$。",
+      "title": "迟增长排列的比值极限（Shah–Kiselev 猜想 3.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-232920-9000-LateGrowingPermutationRatioConvergesToOneFromAbove",
+  "review_scope": {
+    "boundary_cases": "Example 3.1 and Table 2 give the ratio one at the first index and three halves at the second. Lean totalizes the sequence at zero, a single initial value irrelevant to convergence, and limits the strict comparison to indices at least two.",
+    "correspondence": {
+      "conclusion": "The first conjunct asserts real convergence to one at the natural-number at-top filter. The second conjunct asserts that the factorial denominator is strictly smaller than the count at every natural index at least two.",
+      "correspondence": "Each summand is the zero-based permutation value minus the index parameter, and the starting position shifts down by one. The denominator is positive, so the real ratio exceeds one exactly when the natural factorial is less than the cardinality.",
+      "definitions": "Represent source position i and value sigma of i by their zero-based counterparts. The suffix budget, fixed first entry and filter of all permutations implement exactly the defining conditions for Phi.",
+      "hypotheses": "The paper takes a positive integer index and defines budgets for every positive suffix length shorter than the full permutation. The strict comparison starts at two, as the first ratio is one.",
+      "reviewer": "site-review-Igooh5DQDW7nKRr5qVR3brA65-SJgbheZfKrpLbomS0",
+      "scope": "The release records Shah and Kiselev’s Conjecture 3.1 and uses the fixed Trureturing reading of approach from above as pointwise strict excess from the second index onward. This states convergence and pointwise excess with no comparison between consecutive terms.",
+      "source_statement": "Section 3, Definition 3.1 and equation (6), give the counting object on page 6. Conjecture 3.1 on page 7 asks whether its factorial-normalized ratio tends to one from above."
+    },
+    "dependencies": "The target uses Mathlib finite permutations, integer sums, factorials and real filter limits. The later proof is documented separately in the Trureturing Blueprint and the fixed Lean declaration.",
+    "domains": "Positive integer source indices embed in the naturals. Budgets take values in the integers, the factorial and count are natural numbers, and the quotient and its limit take values in the reals.",
+    "nonvacuity": "For the first positive index the identity fixes the leading entry and has its only suffix budget zero. The comparison has concrete examples starting at the second index and applies over an infinite final segment.",
+    "preparer": "site-publication-d021651f04f7482fd2e772f53296b8d2403e4cca",
+    "reviewer": "site-review-Igooh5DQDW7nKRr5qVR3brA65-SJgbheZfKrpLbomS0",
+    "source_sha256": "788929957f621733d140c5f9b061864bc3600c3e28cbdb6ebb5d916316c01ac5",
+    "target_digest": "5f0fe549ea641ded03e89ce3bea6f923c9c59fc9e1f76bf1e79c8dae6d788803"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kian C. Shah",
+      "Arthemy V. Kiselev"
+    ],
+    "locator": "Section 3, Definition 3.1 and equation (6), p. 6, and Conjecture 3.1, p. 7.",
+    "path": "README.md",
+    "prior_credit": "Shah and Kiselev stated the conjecture. The Trureturing blueprint The Late Growing Ratio Limit records a Lean proof of the limit and the strict inequality.",
+    "revision": "d021651f04f7482fd2e772f53296b8d2403e4cca",
+    "sha256": "788929957f621733d140c5f9b061864bc3600c3e28cbdb6ebb5d916316c01ac5"
+  },
+  "source_digest": "788929957f621733d140c5f9b061864bc3600c3e28cbdb6ebb5d916316c01ac5",
+  "sources": {
+    "README.md": {
+      "sha256": "788929957f621733d140c5f9b061864bc3600c3e28cbdb6ebb5d916316c01ac5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Topology\n\ndef wishpool_target_prop : Prop :=\n  let suffixBudget (n k : ℕ) (p : Equiv.Perm (Fin (2 * n))) : ℤ :=\n    ∑ i : Fin (2 * n), if 2 * n - k ≤ i.val then ((p i).val : ℤ) - (n : ℤ) else 0\n  let admissible (n : ℕ) (p : Equiv.Perm (Fin (2 * n))) : Prop :=\n    (∀ i : Fin (2 * n), i.val = 0 → (p i).val = 0) ∧\n      ∀ k ∈ Finset.Ico 1 (2 * n), 0 ≤ suffixBudget n k p\n  let phi (n : ℕ) : Finset (Equiv.Perm (Fin (2 * n))) := by\n    classical\n    exact Finset.univ.filter (admissible n)\n  Filter.Tendsto (fun n : ℕ => ((phi n).card : ℝ) / ((2 * n - 2).factorial : ℝ))\n    Filter.atTop (nhds 1) ∧\n      ∀ n : ℕ, 2 ≤ n → (2 * n - 2).factorial < (phi n).card\n",
+    "state": "preparing",
+    "target_digest": "5f0fe549ea641ded03e89ce3bea6f923c9c59fc9e1f76bf1e79c8dae6d788803"
+  },
+  "target_id": "proposition"
+}

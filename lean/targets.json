@@ -24,6 +24,30 @@
           "value": "分母的阶乘给出了剩余字母的循环排列数。该极限刻画了具有多个可行切分点的循环排列对归一化计数的渐近贡献。"
         }
       },
+      "review": {
+        "boundary_cases": "Example 3.1 and Table 2 give the ratio one at the first index and three halves at the second. Lean totalizes the sequence at zero, a single initial value irrelevant to convergence, and limits the strict comparison to indices at least two.",
+        "correspondence": {
+          "conclusion": "The first conjunct asserts real convergence to one at the natural-number at-top filter. The second conjunct asserts that the factorial denominator is strictly smaller than the count at every natural index at least two.",
+          "correspondence": "Each summand is the zero-based permutation value minus the index parameter, and the starting position shifts down by one. The denominator is positive, so the real ratio exceeds one exactly when the natural factorial is less than the cardinality.",
+          "definitions": "Represent source position i and value sigma of i by their zero-based counterparts. The suffix budget, fixed first entry and filter of all permutations implement exactly the defining conditions for Phi.",
+          "hypotheses": "The paper takes a positive integer index and defines budgets for every positive suffix length shorter than the full permutation. The strict comparison starts at two, as the first ratio is one.",
+          "reviewer": "site-review-Igooh5DQDW7nKRr5qVR3brA65-SJgbheZfKrpLbomS0",
+          "scope": "The release records Shah and Kiselev’s Conjecture 3.1 and uses the fixed Trureturing reading of approach from above as pointwise strict excess from the second index onward. This states convergence and pointwise excess with no comparison between consecutive terms.",
+          "source_statement": "Section 3, Definition 3.1 and equation (6), give the counting object on page 6. Conjecture 3.1 on page 7 asks whether its factorial-normalized ratio tends to one from above."
+        },
+        "dependencies": "The target uses Mathlib finite permutations, integer sums, factorials and real filter limits. The later proof is documented separately in the Trureturing Blueprint and the fixed Lean declaration.",
+        "domains": "Positive integer source indices embed in the naturals. Budgets take values in the integers, the factorial and count are natural numbers, and the quotient and its limit take values in the reals.",
+        "evidence": {
+          "audit_sha256": "2b71ba84ac8e08c786842af98c11175c7977fb194b960706b599750dbc0d5c82",
+          "owner_pull_request": 1,
+          "proposal_sha256": "79289879727bb02eb5f1569dd9cc46c3d3d15b74479aff944dc1503071053d03"
+        },
+        "nonvacuity": "For the first positive index the identity fixes the leading entry and has its only suffix budget zero. The comparison has concrete examples starting at the second index and applies over an infinite final segment.",
+        "preparer": "site-publication-d021651f04f7482fd2e772f53296b8d2403e4cca",
+        "reviewer": "site-review-Igooh5DQDW7nKRr5qVR3brA65-SJgbheZfKrpLbomS0",
+        "source_sha256": "788929957f621733d140c5f9b061864bc3600c3e28cbdb6ebb5d916316c01ac5",
+        "target_digest": "5f0fe549ea641ded03e89ce3bea6f923c9c59fc9e1f76bf1e79c8dae6d788803"
+      },
       "source": {
         "authors": [
           "Kian C. Shah",
@@ -35,7 +59,7 @@
         "revision": "d021651f04f7482fd2e772f53296b8d2403e4cca",
         "sha256": "788929957f621733d140c5f9b061864bc3600c3e28cbdb6ebb5d916316c01ac5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5f0fe549ea641ded03e89ce3bea6f923c9c59fc9e1f76bf1e79c8dae6d788803"
     }
   }

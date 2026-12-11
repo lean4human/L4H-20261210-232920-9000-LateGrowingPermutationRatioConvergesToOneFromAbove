@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The Lean sequence is defined at zero. Its value there is immaterial to the limit, and Example 3.1 accounts for the source value at one.",
+      "clause": "parameter-domain",
+      "conclusion": "Starting the Lean sequence at zero preserves the source’s positive-integer limit. The second conjunct applies at precisely the paper’s nonexceptional positive indices under the recorded reading.",
+      "definitions": "The index n is the positive integer p on the source domain. The size of the permuted set is twice this index, as it is in Section 1.",
+      "dependencies": "Only the elementary identification of positive integers with positive natural numbers and finite-prefix invariance of the at-top limit are needed.",
+      "hypotheses": "The source excludes zero. The threshold in the strict Lean conjunct excludes zero and one, and the limit compares the two sequences on the common final segment.",
+      "nonvacuity": "Every positive integer occurs as a Lean natural index and there are infinitely many indices above the strict threshold.",
+      "quantifiers": "Section 1 fixes every positive integer p. The Lean limit runs over natural indices, and its strict conclusion quantifies over all natural indices at least two.",
+      "scope_and_credit": "Shah and Kiselev set the parameter convention in Section 1. The fixed Trureturing declaration uses the same natural-index extension as this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For length one only the final position contributes. At the largest allowed length every position except the forced leading entry contributes.",
+      "clause": "integer-suffix-budget",
+      "conclusion": "The conditional sum assigns zero outside the suffix and sums the same integer differences as equation (6) inside it.",
+      "definitions": "Writing j for the source position minus one gives the lower bound twice n minus k. The zero-based image is the source image minus one, so each summand is preserved.",
+      "dependencies": "The comparison uses the usual enumeration of Fin and integer coercions for images and the index before performing subtraction.",
+      "hypotheses": "The relevant suffix lengths are smaller than twice n, so Lean natural subtraction in the lower bound equals ordinary subtraction.",
+      "nonvacuity": "At each positive index the permuted set has at least two entries, with at least the suffix of length one to check.",
+      "quantifiers": "For each permutation, equation (6) uses every suffix length from one through the size minus one. The Lean definition is applied to precisely those lengths by admissible.",
+      "scope_and_credit": "This is Definition 3.1 and equation (6) of Shah and Kiselev. PhiTailEncoding in the fixed Trureturing revision uses this same conditional sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The half-open interval includes one and excludes twice n. At the first positive index only the identity fixes the first entry and the lone suffix gives zero.",
+      "clause": "admissible-permutations",
+      "conclusion": "The cardinality of the filtered finset equals the source cardinality because one-based and zero-based permutations are in bijection.",
+      "definitions": "Fixing source entry one becomes fixing the unique zero in Fin. Filtering the full finite permutation group with these two predicates gives the counted set.",
+      "dependencies": "This uses Mathlib’s finite permutation type, finite set filter, and half-open interval together with the preceding integer suffix definition.",
+      "hypotheses": "The first-entry equality and all suffix inequalities are joined by a conjunction. Both are required and the budget inequality includes equality.",
+      "nonvacuity": "The identity gives an explicit member at the first index. The paper lists three members at the second index as an additional check.",
+      "quantifiers": "The fixed-point condition ranges over every representative of zero. The budget condition ranges over every integer suffix length from one through twice n minus one.",
+      "scope_and_credit": "Shah and Kiselev define the set on page 6. The result uses this set of permutations, which their paper links to but distinguishes from the Wronskian coefficient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first source index the denominator is zero factorial, hence one. The artificial natural index zero can be omitted from the limiting argument.",
+      "clause": "real-ratio-limit",
+      "conclusion": "The first conjunct asserts convergence of this real-valued quotient to one, which is the limit asserted by the source conjecture.",
+      "definitions": "The numerator is the cardinality of Phi and the denominator is the factorial of twice the index minus two, with both quantities cast to the reals.",
+      "dependencies": "The limit uses Mathlib’s real field and neighborhood filter. The factorial and the finite cardinality are computed before conversion to real numbers.",
+      "hypotheses": "On positive indices the argument of the factorial is nonnegative. The factorial is positive and the real quotient is well defined.",
+      "nonvacuity": "All positive indices give a definite quotient, and the positive-index final segment is infinite. The ratio is one and three halves in the first two examples.",
+      "quantifiers": "The index tends to positive infinity through integers, implemented by the natural at-top filter and eventual agreement on the positive indices.",
+      "scope_and_credit": "This is the limiting value in Conjecture 3.1, page 7. The fixed Trureturing result addresses this same limit in its first conjunct.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Example 3.1 gives one admissible permutation at the first index and three at the second. Table 2 confirms the first ratio is one and the second three halves.",
+      "clause": "strict-excess",
+      "conclusion": "The filtered cardinality is strictly greater than the factorial. This proves the strict direction of approach required by the frozen statement.",
+      "definitions": "The normalization is the same real ratio as in the limit. Multiplication by the strictly positive factorial gives Lean’s comparison between natural numbers.",
+      "dependencies": "The equivalence uses positivity of a natural factorial, its order-preserving embedding into the reals and positivity when clearing the denominator.",
+      "hypotheses": "The guard is at least two. There are no further conditions on the index, such as primality, and the denominator is positive throughout that range.",
+      "nonvacuity": "The guard already holds at two, where three admissible permutations exceed the denominator two, and it holds at arbitrarily large indices.",
+      "quantifiers": "The conclusion ranges over every index at least two, including the second index. The first index is the explicitly stated equality case.",
+      "scope_and_credit": "Conjecture 3.1 says the ratio converges from above. The frozen wording makes the fixed Trureturing reading explicit from the second index onward.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "79289879727bb02eb5f1569dd9cc46c3d3d15b74479aff944dc1503071053d03",
+  "repository": "lean4human/L4H-20261210-232920-9000-LateGrowingPermutationRatioConvergesToOneFromAbove",
+  "reviewer_operation": "site-review-Igooh5DQDW7nKRr5qVR3brA65-SJgbheZfKrpLbomS0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 1 fixes the positive index and permutation size. Section 3 defines the integer suffix sums and the counted set, and Conjecture 3.1 specifies the normalization, limit, and approach from above. Each is anchored to the frozen manuscript and target. Example 3.1 and Table 2 supply the first-index equality as explanatory context. The first value of the natural-index extension is irrelevant to the limit. The separately scoped even-index observation and Wronskian questions do not supply any additional hypotheses or conclusions for Conjecture 3.1.",
+  "source_digest": "788929957f621733d140c5f9b061864bc3600c3e28cbdb6ebb5d916316c01ac5",
+  "target_id": "proposition"
+}
